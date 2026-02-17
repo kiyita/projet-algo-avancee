@@ -25,12 +25,59 @@ class Polygone:
         else:
             print("Erreur : Les sommets doivent être dans le polygone pour ajouter une corde.")
 
+    ### DEBUT Question B.1 ###
     def validecorde(self, i, j):
         """Vérifie si une corde entre les sommets i et j est valide (pas déjà tracée et ne coupe aucune corde déjà tracée)."""
         if (i, j) in self.cordes or (j, i) in self.cordes:
             return False  # La corde existe déjà
         
         # Vérifier si la corde coupe une corde existante
+        for corde in self.cordes:
+            if self.intersecte((i, j), corde):
+                return False  # La corde coupe une corde existante
+        return True
+
+    def intersecte(self, corde1, corde2):
+        """Retourne True si deux cordes se coupent, sinon False.
+
+        Args:
+            corde1 (tuple[str, str]): noms des 2 sommets de la 1re corde.
+            corde2 (tuple[str, str]): noms des 2 sommets de la 2e corde.
+        """
+        s1, s2 = corde1
+        s3, s4 = corde2
+
+        # Si les cordes partagent un sommet, on ne considère pas cela comme une coupure.
+        if len({s1, s2, s3, s4}) < 4:
+            return False
+
+        p1 = self.get_coordonnees(s1)
+        p2 = self.get_coordonnees(s2)
+        p3 = self.get_coordonnees(s3)
+        p4 = self.get_coordonnees(s4)
+
+        if p1 is None or p2 is None or p3 is None or p4 is None:
+            return False
+
+        x1, y1 = p1
+        x2, y2 = p2
+        x3, y3 = p3
+        x4, y4 = p4
+
+        denom = (y4 - y3) * (x2 - x1) - (x4 - x3) * (y2 - y1)
+        if denom == 0:  # segments parallèles (ou colinéaires)
+            return False
+
+        ua = ((x4 - x3) * (y1 - y3) - (y4 - y3) * (x1 - x3)) / denom
+        if ua < 0 or ua > 1:
+            return False
+
+        ub = ((x2 - x1) * (y1 - y3) - (y2 - y1) * (x1 - x3)) / denom
+        if ub < 0 or ub > 1:
+            return False
+
+        return True
+        ### FIN Question B.1 ###
         
 
     def afficher_info(self):

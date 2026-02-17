@@ -7,6 +7,13 @@ class Modele:
         self.screen = turtle.Screen()
         self.screen.setup(width=screen_width, height=screen_height)
 
+    def _safe_draw(self, draw_fn):
+        """Exécute un dessin turtle en ignorant les fermetures de fenêtre."""
+        try:
+            draw_fn()
+        except turtle.Terminator:
+            return
+
     def afficher(self, polygone, scale_factor=10):
         """
         Affiche le polygone en adaptant automatiquement le zoom.
@@ -40,26 +47,57 @@ class Modele:
             self.screen.setworldcoordinates(min_x, min_y, max_x, max_y)
         
         turtle_drawer.penup()  # Relever le stylo au départ
-        
-        # Afficher les points nommés
-        for nom_sommet, point in polygone.liste_sommets:
-            x, y = point[0] * scale_factor, point[1] * scale_factor
-            turtle_drawer.goto(x, y)
-            turtle_drawer.dot(5)
-            # Écrire le nom du sommet
+
+        def draw_polygon():
+            # Afficher les points nommés
+            for nom_sommet, point in polygone.liste_sommets:
+                x, y = point[0] * scale_factor, point[1] * scale_factor
+                turtle_drawer.goto(x, y)
+                turtle_drawer.dot(5)
+                turtle_drawer.penup()
+                turtle_drawer.goto(x + 5, y + 5)
+                turtle_drawer.write(nom_sommet, font=("Arial", 10, "normal"))
+                turtle_drawer.penup()
+
             turtle_drawer.penup()
-            turtle_drawer.goto(x + 5, y + 5)
-            turtle_drawer.write(nom_sommet, font=("Arial", 10, "normal"))
-            turtle_drawer.penup()
-        
-        # Draw lines between points
-        turtle_drawer.penup()
-        first_point = polygone.liste_sommets[0][1]
-        turtle_drawer.goto(first_point[0] * scale_factor, first_point[1] * scale_factor)
-        turtle_drawer.pendown()
-        
-        for nom_sommet, point in polygone.liste_sommets[1:]:
-            turtle_drawer.goto(point[0] * scale_factor, point[1] * scale_factor)
-        
-        turtle_drawer.goto(first_point[0] * scale_factor, first_point[1] * scale_factor)
-        self.screen.mainloop()
+            first_point = polygone.liste_sommets[0][1]
+            turtle_drawer.goto(first_point[0] * scale_factor, first_point[1] * scale_factor)
+            turtle_drawer.pendown()
+
+            for _, point in polygone.liste_sommets[1:]:
+                turtle_drawer.goto(point[0] * scale_factor, point[1] * scale_factor)
+
+            turtle_drawer.goto(first_point[0] * scale_factor, first_point[1] * scale_factor)
+
+        self._safe_draw(draw_polygon)
+
+    def afficher_cordes(self, polygone, scale_factor=10):
+        """Affiche les cordes du polygone."""
+        self.polygone = polygone
+
+        turtle_drawer = turtle.Turtle()
+        turtle_drawer.speed(0)
+        turtle_drawer.color("red")
+
+        def draw_cords():
+            for corde in self.polygone.cordes:
+                s1, s2 = corde
+                p1 = self.polygone.get_coordonnees(s1)
+                p2 = self.polygone.get_coordonnees(s2)
+
+                if p1 and p2:
+                    x1, y1 = p1[0] * scale_factor, p1[1] * scale_factor
+                    x2, y2 = p2[0] * scale_factor, p2[1] * scale_factor
+                    turtle_drawer.penup()
+                    turtle_drawer.goto(x1, y1)
+                    turtle_drawer.pendown()
+                    turtle_drawer.goto(x2, y2)
+
+        self._safe_draw(draw_cords)
+
+    def demarrer(self):
+        """Lance la boucle d'événements Turtle."""
+        try:
+            self.screen.mainloop()
+        except turtle.Terminator:
+            return
