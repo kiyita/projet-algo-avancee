@@ -1,18 +1,51 @@
-2. Montrer que toutes les triangulations d'un polygone à n sommets comportent le
-même nombre de cordes.
+\begin{enumerate}
+	\item \textbf{Combien de cordes distinctes peut-on dénombrer pour un polygone à $n$ sommets ?}
 
-Montrons par récurrence que toute triangulation d'un polygone convexe à n sommets a exactement n-2 triangles et n-3 cordes.\\
+	Notons $N(n)$ le nombre de cordes (diagonales) d'un polygone à $n$ sommets.
 
-HR : Toute triangulation d'un polygone convexe P à n sommets a exactement n-2 triangles et n-3 cordes.\\
+	Exemples :
+	\[
+	N(3)=0,\quad N(4)=2,\quad N(5)=5,\quad N(6)=9.
+	\]
 
-Init : Pour n = 0,1,2 il n'existe pas de polygone convexe.
-Pour n=3, le polygone P est un triangle : il n'existe qu'une seule triangulation possible, c'est P lui-même, donc 0 corde (3-3 =0) et 1 seul triangle dans cette triangulation (3-2 = 1). Donc l'hypothèse est vraie pour n=3.
+	En passant de $n$ à $n+1$ sommets, le nouveau sommet peut être relié par des cordes à tous les sommets sauf lui-même et ses deux voisins, soit $n-2$ nouvelles cordes. Donc
+	\[
+	N(n+1)=N(n)+(n-2),\qquad N(3)=0.
+	\]
 
-Hérédité : Supposons l'hypothèse vraie pour un polygone P à k sommets quelconque. Montrons que c'est vrai pour un polygone P' à k+1 sommets.
-On peut construire le polygone P' à partir de P. En effet, on prend 2 points s_{1} et s_{2} adjacents quelconques de P, et on ajoute un point s_{k+1} en le reliant à s_{1} et s_{2} de sorte à ce que la polygone ainsi créé soit toujours convexe. On a ainsi un polygone P' à k+1 sommets composé du polygone P à k sommets et d'un triangle T (s_{1}, s_{2}, s_{k+1}). D'après l'hypothèse de récurrence, P admet une triangulation d'exactement k-2 triangles et k-3 cordes. De la façon dont on a construit P', on a 1 corde en plus formée par (s_{1}, s_{2}) et un triangle en plus T. On a bien k+1 - 2 triangles et k+1 -3 cordes.\\
- Toujours d'après l'hypothèse de récurrence, comme il n'existe pas de triangulations pour P avec un nombre de corde ou de sous triangles différents de k-3 et  k-2, et que le triangle T n'admet qu'une triangulation possible, la concaténation des 2 polygones n'admet aussi que des triangulations de k+1 - 2 triangles et k+1 -3 cordes. Sinon, il existerait d'autres triangulations pour P. Ainsi l'hypothèse de récurrence est vérifiée pour P' quelconque avec k+1 sommets.
+	Ainsi,
+	\[
+	N(n)=\sum_{k=3}^{n-1}(k-1)
+		=\sum_{j=2}^{n-2}j
+		=\frac{(n-2)(n-1)}{2}-1
+		=\frac{n(n-3)}{2}.
+	\]
 
-On conclut par récurrence.
+	\item \textbf{Montrer que toutes les triangulations d'un polygone à $n$ sommets comportent le même nombre de cordes.}
 
-Ainsi, d'après cette preuve, tout polynome P convexe à n côtés (n>=3) à pour triangulations des triangulations d'exactement n-3 triangles et n-2 cordes. Toutes les triangulations d'un polygone à n sommets comportent le
-même nombre de cordes.
+	On montre d'abord que toute triangulation d'un polygone convexe à $n\ge 3$ sommets contient exactement :
+	\[
+	n-2\ \text{triangles} \quad\text{et}\quad n-3\ \text{cordes}.
+	\]
+
+	\textbf{Preuve par récurrence sur $n$.}
+
+	\textit{Initialisation ($n=3$).} Un triangle est déjà triangulé : il contient $1=3-2$ triangle et $0=3-3$ corde.
+
+	\textit{Hérédité.} Supposons la propriété vraie pour tout polygone convexe à $k$ sommets ($k\ge 3$).
+	Considérons une triangulation d'un polygone convexe à $k+1$ sommets.
+	Dans toute triangulation, il existe un triangle ayant deux côtés sur le bord du polygone (triangle "oreille").
+	En retirant cette oreille, on obtient un polygone convexe à $k$ sommets, triangulé.
+
+	Par hypothèse de récurrence, cette triangulation contient $k-2$ triangles et $k-3$ cordes.
+	En remettant l'oreille, on ajoute exactement un triangle et une corde :
+	\[
+	(k-2)+1 = k-1 = (k+1)-2,
+	\]
+	\[
+	(k-3)+1 = k-2 = (k+1)-3.
+	\]
+	La propriété est donc vraie au rang $k+1$.
+
+	Conclusion : pour tout $n\ge 3$, toute triangulation d'un polygone convexe à $n$ sommets contient toujours $n-3$ cordes. Le nombre de cordes est donc le même pour toutes les triangulations.
+\end{enumerate}
