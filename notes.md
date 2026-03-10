@@ -59,7 +59,7 @@ On ne peut pas obtenir toutes les triangulations :
 
 ## Question 3
 
-# A
+# a
 On pose C le vecteur contenant toutes les cordes possibles et où C[i] contient la ie corde possible avec son sommet de départ et d'arrivée ainsi que sa longueur.
 Nous allons proposer une approches récursives qui permet de générer un "arbre" des possibilités 
 
@@ -88,16 +88,84 @@ Procédure Essai(k, Solution)
 
 FinProcédure
 
-# B
+# b
 On a n sommets et m = n(n-3)/2 cordes disponibles dans le vecteur C (question A)
 L'algo à chaque étape a le choix entre prendre et ne pas prendre
 Dans le pire cas 2^m configuartion explorées
 Or m=O(n²) donc 2^m = 2^O(n²)
 D'où -> O(2^n²)
 
-# C
+# c
 Une triangulation a exactement n-3 cordes donc si la taille de la solution dépasse n-3 on arrête car pas besoin de continuer.
 Aussi, il reste à chaque fois m-k cordes à examiner, si la solution + m-k est inférieure à n-3 alors on ne pourra jamais atteindre n-3 cordes.
 Dans ces deux cas on élague.
 
-# D
+# d
+
+
+### C
+
+## Question 1
+- T(i, t) : triangulation minimale du polygone formé par si, si+1, ..., si+t-1
+- La corde (si, si+t-1) est une arête de sous polygone
+
+1. Cas de base 
+Un polygone triangulé a au moins 3 sommets
+Donc T(i, t) = 0 si t<=2
+et aussi T(i, 3) = 0
+
+2. Pour trianguler T(i,t), on choisit un sommet intermédiare si+k avec 1<=k<=t-2
+Cela forme le triangle (si, si+k, si+t-1)
+Et découpe le problème en deux sous polygones : T(i, k+1) et T(i+k, t-k)
+
+3. Ce triangle ajoute les cordes (si, si+k) et (si+k, si+t-1)
+On note d(a, b) la distance entre deux sommets
+
+4. La triangulation minimale est au final :
+T(i, t) = min pour k entre 1 et t-2 (T(i, k+1) + T(i+k, t-k) + d(s(i), s(i+k)) + d(s(i+k), s(i+t-1)))
+
+## Question 2
+Entrée : n somments de s0 à s(n-1)
+
+Créer un tableau T[n][n]
+
+Pour i de 0 à n-1 faire :
+    T[i][2] = 0
+    T[i][3] = 0
+Fin Pour
+
+Pour t de 4 à n faire : //taille sous-polygone
+    Pour i de 0 à n-t faire : //sommet de dép
+
+        T[i][t] = +infini
+
+        Pour k de 1 à t-2 faire :
+            coût = T[i][k+1] + T[i+k][t-k] + d(si, s(i+k)) + d(s(i+k), s(i+t-1))
+
+            Si coût < T[i][t] alors :
+                T[i][t] = coût
+            Fin Si
+        
+        Fin Pour
+    Fin Pour
+
+Fin Pour
+Retourne T[0][n]
+
+## Question 3
+
+Cmplx spatiale :
+    L'algo utilise un tableau T[i][t]
+
+    avec i : sommet de départ de 0 à n-1 et t : taille du sous polygone de 2 à n
+
+    Donc tableau nxn en gros -> mémoire utilisée est O(n²)
+
+Cmplx temporelle :
+    - Boucle 1 : t = 4 à n donc O(n)
+    - bocule 2 : i de 0 à n-t environ O(n)
+    - boucle 3 : k de 1 à t-2 environ 0(n)
+
+    D'où O(n3)
+
+Chque itération boucle sur k compare une nouvelle valeur avec le minimum courant donc nombre total de comparaison proportionnel à n3
