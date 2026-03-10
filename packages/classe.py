@@ -89,3 +89,21 @@ class Polygone:
     def get_coordonnees(self, nom_sommet):
         """Récupère les coordonnées d'un sommet par son nom."""
         return self.sommets_nommes.get(nom_sommet)
+    
+    def _est_arete(self, i: int, j: int, n: int) -> bool:
+        """Retourne True si (i, j) correspond à une arête du polygone."""
+        if i == j:
+            return True
+        return abs(i - j) == 1 or abs(i - j) == n - 1
+
+    def _generer_cordes_possibles(self) -> list[tuple[str, str]]:
+        """Génère toutes les cordes potentielles (sans arêtes) du polygone."""
+        n = len(self.liste_sommets)
+        cordes: list[tuple[str, str]] = []
+
+        for i in range(n):
+            for j in range(i + 1, n):
+                if not self._est_arete(i, j, n):
+                    cordes.append((f"s{i}", f"s{j}"))
+
+        return cordes
