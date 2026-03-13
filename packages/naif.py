@@ -1,4 +1,13 @@
 from .classe import Polygone
+#from .model import Modele
+
+"""
+p1 : Polygone = Polygone("p1", 5, [((0, 0),), ((1, 0),), ((1, 1),), ((0, 1),), ((-1, 0.5),)])
+mod1 : Modele = Modele()
+mod1.polygone = p1
+mod1.afficher(p1)
+"""
+
 
 
 def essai(
@@ -10,11 +19,16 @@ def essai(
 	triangulations: list[list[tuple[str, str]]],
 ) -> None:
 
-	if len(solution) >= n - 3:
+	if len(solution) >= n - 3: #elagage 1
 		triangulations.append(solution.copy())
 		return
+	
+	if (len(cordes) - k + len(solution)) < n-3 : #elagage 2 on pourra pas avoir de solution
+		return
+	
+	
 
-	if k == len(cordes):
+	if k == len(cordes):#si on a parcouru toutes les cordes sans trouver de solution
 		return
 
 	essai(k + 1, solution, cordes, n, polygone, triangulations)

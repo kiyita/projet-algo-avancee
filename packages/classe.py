@@ -107,3 +107,4 @@ class Polygone:
                     cordes.append((f"s{i}", f"s{j}"))
 
         return cordes
+    

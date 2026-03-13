@@ -40,11 +40,11 @@ Pseudo-code/fonctionnement pour être claire sur la manière de procéder de l'a
 
         // cas ou on trace
         Pour j allant de i+2 à n-1 faire
-            Si j != i-1 (mod n) alors   // éviter les arêtes du polygone
+            Si j != i-1 (mod n) alors   // éviter les arêtes du polygone //H : forcement vrai d'apres le for non ?
                 Si validecorde(i, j, Cordes) alors
                     Ajouter (i, j) à Cordes
                     Triangulation(i + 1, Cordes)
-                    Retirer (i, j) de Cordes   // backtracking
+                    Retirer (i, j) de Cordes   // backtracking //H: j'ai po compris faut que je demande a lucie oupsi
                 FinSi
             FinSi
         FinPour
@@ -101,6 +101,11 @@ Aussi, il reste à chaque fois m-k cordes à examiner, si la solution + m-k est 
 Dans ces deux cas on élague.
 
 # d
+En utilisant la version optimisée, jusqu’à quel nombre de sommets peut-on aller
+en pratique pour obtenir un résultat en moins de 2 minutes ?
+
+15 sommets > 2 min
+
 
 
 ### C

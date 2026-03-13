@@ -3,7 +3,7 @@ from .classe import Polygone
 
 class Modele:
     def __init__(self, screen_width=800, screen_height=600):
-        self.polygone = None
+        self.polygone : Polygone = None # type: ignore
         self.screen = turtle.Screen()
         self.screen.setup(width=screen_width, height=screen_height)
 
@@ -73,7 +73,7 @@ class Modele:
 
     def afficher_cordes(self, polygone, scale_factor=10):
         """Affiche les cordes du polygone."""
-        self.polygone = polygone
+        self.polygone : Polygone = polygone
 
         turtle_drawer = turtle.Turtle()
         turtle_drawer.speed(0)
