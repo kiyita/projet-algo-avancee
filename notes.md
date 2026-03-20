@@ -174,3 +174,18 @@ Cmplx temporelle :
     D'où O(n3)
 
 Chque itération boucle sur k compare une nouvelle valeur avec le minimum courant donc nombre total de comparaison proportionnel à n3
+
+## Question 4
+On va décomposer les triangles du polygone en partitions propres sans chevauchement.
+La corde (si, si+t-1) est une arrête commune pour les deux sous-polygones, et le sommet si+k est toujours un point commun entre les deux.
+Solution stockable dans un tableau T[i][t] selon variables de l'énoncé.
+Chaque triangle appartient à exactement un des deux sous problèmes
+-> Chaque triangulation construite une seule fois (pas de recomptage -> dynamique)
+
+Avec modif :
+- pourrait partager plusieurs sommets au lieu d'un seul commun
+- sous problèmes plsu complexes -> plus la simple description par sommet de départ et taille
+- risque de recomptage -> même triangulation atteinte par plusieurs moye
+- table de mémorisation plus grande
+
+Csq : plus possible d'utiliser T[i][t], mémorisation de tout les sous ensemble de sommets nécessaire -> plus de la programmation dynamique
