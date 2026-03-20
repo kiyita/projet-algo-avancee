@@ -8,7 +8,7 @@ class Polygone:
         self.nom = nom
         self.nombre_cotes = nombre_cotes
         
-        self.liste_sommets = []
+        self.liste_sommets : list[tuple[str,tuple[int,int]]] = []
         self.sommets_nommes = {}
         
         for i, sommet in enumerate(liste_sommets):
@@ -106,5 +106,21 @@ class Polygone:
                 if not self._est_arete(i, j, n):
                     cordes.append((f"s{i}", f"s{j}"))
 
+        return cordes
+    
+    def _generer_cordes_exterieures_possibles(self) -> list[tuple[tuple[int,int], tuple[int,int]]]:
+        """Génère toutes les cordes extérieures potentielles (sans arêtes) du polygone."""
+        n = len(self.liste_sommets)
+        #print("liste des sommets: ", self.liste_sommets, '\n\n')
+        cordes: list[tuple[tuple[int,int], tuple[int,int]]] = []
+
+        
+        for i in range(n):
+            #if not self._est_arete(i, i+2, n):
+            #print(self.liste_sommets[i][1])
+            #print(self.liste_sommets[(i+2) % n][1],'\n\n')
+            cordes.append((self.liste_sommets[i][1], self.liste_sommets[(i+2) % n][1]))
+            #print(cordes,'\n')
+        #print("cordes : ",cordes)
         return cordes
     

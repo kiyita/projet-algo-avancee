@@ -1,4 +1,4 @@
-### Partie B
+# Partie B
 
 ## Question 1 
 faite (validcorde dans packages/classe.py)
@@ -59,7 +59,7 @@ On ne peut pas obtenir toutes les triangulations :
 
 ## Question 3
 
-# a
+### a
 On pose C le vecteur contenant toutes les cordes possibles et où C[i] contient la ie corde possible avec son sommet de départ et d'arrivée ainsi que sa longueur.
 Nous allons proposer une approches récursives qui permet de générer un "arbre" des possibilités 
 
@@ -88,27 +88,30 @@ Procédure Essai(k, Solution)
 
 FinProcédure
 
-# b
+### b
 On a n sommets et m = n(n-3)/2 cordes disponibles dans le vecteur C (question A)
 L'algo à chaque étape a le choix entre prendre et ne pas prendre
 Dans le pire cas 2^m configuartion explorées
 Or m=O(n²) donc 2^m = 2^O(n²)
 D'où -> O(2^n²)
 
-# c
+### c
 Une triangulation a exactement n-3 cordes donc si la taille de la solution dépasse n-3 on arrête car pas besoin de continuer.
 Aussi, il reste à chaque fois m-k cordes à examiner, si la solution + m-k est inférieure à n-3 alors on ne pourra jamais atteindre n-3 cordes.
 Dans ces deux cas on élague.
 
-# d
+### d
 En utilisant la version optimisée, jusqu’à quel nombre de sommets peut-on aller
 en pratique pour obtenir un résultat en moins de 2 minutes ?
 
+A partir de 14 sommets (inclus), on depasse les 2 minutes meme avec l'elagage
+
 15 sommets > 2 min
+14 sommets > 2 min (> 6min)
 
 
 
-### C
+# C
 
 ## Question 1
 - T(i, t) : triangulation minimale du polygone formé par si, si+1, ..., si+t-1
@@ -174,3 +177,20 @@ Cmplx temporelle :
     D'où O(n3)
 
 Chque itération boucle sur k compare une nouvelle valeur avec le minimum courant donc nombre total de comparaison proportionnel à n3
+
+
+# Partie D - Glouton
+
+procedure glouton(polygone pol)
+var tab cordes_exterieures, segment corde_minimal
+debut
+    tant que nombre_cotes(pol) > 3 faire
+        cordes_exterieures <- toutes_cordes_exterieures_possibles(pol)
+        corde_minimale <- corde_minimale(cordes_exterieures)
+        longueur <- longueur + longueur(corde_minimale)
+        pol <- polygone_sans_sommet_i(pol, sommet_coupe_par(corde_minimale))
+
+
+## Question 2 
+
+Cette stratégie n'est pas optimale : contre exemple :
