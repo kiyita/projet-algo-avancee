@@ -52,7 +52,8 @@ def glouton(pol : Polygone) -> tuple[list[tuple[tuple[int,int], tuple[int,int]]]
         pol = Polygone("polygone", pol.nombre_cotes-1,liste_sommets_a_garder)
     return (liste_des_sol,longueur)
 
-polygone_11 = Polygone("polygone 11", 11, [
+
+"""polygone_11 = Polygone("polygone 11", 11, [
     (61,11),
     (83, 13),
     (102, 23),
@@ -65,7 +66,6 @@ polygone_11 = Polygone("polygone 11", 11, [
     (44,110),
     (27,96)
 ])
-
 print("liste des sommets: ", polygone_11.liste_sommets, '\n\n\n\n')
 #sleep(10)
 
@@ -73,3 +73,5 @@ print("liste des sommets: ", polygone_11.liste_sommets, '\n\n\n\n')
 sol,longueur = glouton(polygone_11)
 
 print("\n\n\n\n",sol, 'longueur totale = ', longueur)
+
+"""

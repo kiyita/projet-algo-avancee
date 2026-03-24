@@ -46,6 +46,7 @@ class Polygone:
         """
         s1, s2 = corde1
         s3, s4 = corde2
+        #print('s1=',s1,' s2=',s2,' s3=', s3, ' s4=',s4)
 
         # Si les cordes partagent un sommet, on ne considère pas cela comme une coupure.
         if len({s1, s2, s3, s4}) < 4:
@@ -56,8 +57,11 @@ class Polygone:
         p3 = self.get_coordonnees(s3)
         p4 = self.get_coordonnees(s4)
 
+        #print('p1=',p1,' p2=',p2,' p3=', p3, ' p4=',p4)
+
         if p1 is None or p2 is None or p3 is None or p4 is None:
             return False
+
 
         x1, y1 = p1
         x2, y2 = p2

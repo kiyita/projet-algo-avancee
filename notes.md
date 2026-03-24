@@ -210,3 +210,10 @@ debut
 ## Question 2 
 
 Cette stratégie n'est pas optimale : contre exemple :
+
+Polygone a 11 sommets
+[(61, 11), (83, 13), (102, 23), (116, 40), (122, 61), (118, 83), (106, 101), (87, 113), (65, 116), (44, 110), (27, 96)] 
+Longueur de triangulation minimale ntrouvée :  473.22636475909565
+triangulation minimale: [('s0', 's2'), ('s0', 's6'), ('s2', 's4'), ('s2', 's6'), ('s4', 's6'), ('s6', 's8'), ('s6', 's10'), ('s8', 's10')]
+Longueur de triangulation minimale ntrouvée :  480.0062596636119
+triangulation minimale : [((83, 13), (116, 40)), ((65, 116), (27, 96)), ((116, 40), (118, 83)), ((118, 83), (87, 113)), ((61, 11), (116, 40)), ((87, 113), (27, 96)), ((116, 40), (87, 113)), ((116, 40), (27, 96))]
