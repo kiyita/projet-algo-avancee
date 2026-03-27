@@ -8,7 +8,9 @@ def _distance(p1: tuple[float, float], p2: tuple[float, float]) -> float:
 
 
 def _distance_sommets(polygone: Polygone, i: int, j: int) -> float:
-    if abs(i - j) == 1 or abs(i - j) == len(polygone.liste_sommets) - 1: # les sommets sont adjacents, pas de corde possible
+    # retourne la distance entre les sommets i et j du polygone, ou 0 si ce sont des arêtes
+    if abs(i - j) == 1 or abs(i - j) == len(polygone.liste_sommets) - 1: 
+        # les sommets sont adjacents, pas de corde possible
         return 0.0
     _, p_i = polygone.liste_sommets[i]
     _, p_j = polygone.liste_sommets[j]

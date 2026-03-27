@@ -46,7 +46,6 @@ class Polygone:
         """
         s1, s2 = corde1
         s3, s4 = corde2
-        #print('s1=',s1,' s2=',s2,' s3=', s3, ' s4=',s4)
 
         # Si les cordes partagent un sommet, on ne considère pas cela comme une coupure.
         if len({s1, s2, s3, s4}) < 4:
@@ -57,7 +56,6 @@ class Polygone:
         p3 = self.get_coordonnees(s3)
         p4 = self.get_coordonnees(s4)
 
-        #print('p1=',p1,' p2=',p2,' p3=', p3, ' p4=',p4)
 
         if p1 is None or p2 is None or p3 is None or p4 is None:
             return False
@@ -115,16 +113,9 @@ class Polygone:
     def _generer_cordes_exterieures_possibles(self) -> list[tuple[tuple[int,int], tuple[int,int]]]:
         """Génère toutes les cordes extérieures potentielles (sans arêtes) du polygone."""
         n = len(self.liste_sommets)
-        #print("liste des sommets: ", self.liste_sommets, '\n\n')
         cordes: list[tuple[tuple[int,int], tuple[int,int]]] = []
-
         
         for i in range(n):
-            #if not self._est_arete(i, i+2, n):
-            #print(self.liste_sommets[i][1])
-            #print(self.liste_sommets[(i+2) % n][1],'\n\n')
             cordes.append((self.liste_sommets[i][1], self.liste_sommets[(i+2) % n][1]))
-            #print(cordes,'\n')
-        #print("cordes : ",cordes)
         return cordes
     
