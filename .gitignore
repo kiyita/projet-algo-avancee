@@ -1,1 +1,8 @@
 ./packages/__pycache__/
+.vscode/settings.json
+packages/__pycache__/__init__.cpython-314.pyc
+packages/__pycache__/glouton.cpython-314.pyc
+packages/__pycache__/model.cpython-314.pyc
+packages/__pycache__/classe.cpython-314.pyc
+packages/__pycache__/dynamique.cpython-314.pyc
+packages/__pycache__/naif.cpython-314.pyc

@@ -9,6 +9,7 @@ sys.path.append(r'd:\\travail\\2a_enssat\\algo_avance\\projet-algo-avancee')
 from packages.classe import Polygone
 from packages.naif import minimale_naive_avec_elagage, minimale_naive_sans_elagage
 from packages.glouton import glouton
+from packages.dynamique import triangulations_dynamiques 
 
 
 
@@ -103,7 +104,7 @@ polygone_15 = Polygone("polygone 15", 15, [
     (40,19)
 ])
 """
-n : int = 10 #nombre de sommets du polygone
+n : int = 1#5 #nombre de sommets du polygone
 
 tab_temps_avec_elagage_naif = np.array([])
 tab_temps_sans_elagage_naif = np.array([])
@@ -145,14 +146,14 @@ for i in range(3,n):
 
     ######## Triangulation minimale dynamique ########
     debut : float = time()
-    result_dyn =0,0#: tuple[list[tuple[tuple[int,int], tuple[int,int]]], float] = dynamique(polygone)
+    result_dyn : float = triangulations_dynamiques(polygone)  #: tuple[list[tuple[tuple[int,int], tuple[int,int]]], float] = dynamique(polygone)
     fin : float = time()
-    _,mini_dyn = result_dyn
+    
 
     print("\n\n------------------- Pour la triangulation minimale - technique dynamique -------------------\n\n")
     print(f"Temps mis pour technique dynamique : ", fin-debut)
     tab_temps_dynamique = np.append(tab_temps_dynamique, fin-debut)
-    print("Longueur de triangulation minimale ntrouvée : ", mini_dyn)
+    print("Longueur de triangulation minimale ntrouvée : ", result_dyn)
 
 
     ######## Triangulation minimale glouton ########
@@ -202,7 +203,8 @@ plt.show()
 
 
 
-"""
+plt.plot(tab_nb_sommets, tab_temps_dynamique, label="Dynamique", color='green', linestyle='-.', marker='^')
+plt.plot(tab_nb_sommets, tab_temps_glouton, label="Glouton", color='orange', linestyle=':', marker='D')
 plt.xlabel("Nombre de sommets")
 plt.ylabel("Temps (s)")
 plt.title("Rapidite des algorithmes de triangulation minimale")
@@ -211,6 +213,21 @@ plt.grid(True)
 plt.show()
 
 
-"""
+plt.plot(tab_nb_sommets, tab_temps_glouton, label="Glouton", color='orange', linestyle=':', marker='D')
+plt.xlabel("Nombre de sommets")
+plt.ylabel("Temps (s)")
+plt.title("Rapidite des algorithmes de triangulation minimale")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+plt.plot(tab_nb_sommets, tab_temps_dynamique, label="Dynamique", color='green', linestyle='-.', marker='^')
+plt.xlabel("Nombre de sommets")
+plt.ylabel("Temps (s)")
+plt.title("Rapidite des algorithmes de triangulation minimale")
+plt.legend()
+plt.grid(True)
+plt.show()
+
 
 

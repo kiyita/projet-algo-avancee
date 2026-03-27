@@ -40,12 +40,10 @@ Pseudo-code/fonctionnement pour être claire sur la manière de procéder de l'a
 
         // cas ou on trace
         Pour j allant de i+2 à n-1 faire
-            Si j != i-1 (mod n) alors   // éviter les arêtes du polygone //H : forcement vrai d'apres le for non ?
-                Si validecorde(i, j, Cordes) alors
-                    Ajouter (i, j) à Cordes
-                    Triangulation(i + 1, Cordes)
-                    Retirer (i, j) de Cordes   // backtracking //H: j'ai po compris faut que je demande a lucie oupsi
-                FinSi
+            Si validecorde(i, j, Cordes) alors
+                Ajouter (i, j) à Cordes
+                Triangulation(i + 1, Cordes)
+                Retirer (i, j) de Cordes   // backtracking 
             FinSi
         FinPour
 FinProcédure
@@ -55,7 +53,7 @@ PLusieurs fois la même triangulation :
 
 On ne peut pas obtenir toutes les triangulations :
     L'algo prend en compte les sommets dans l'ordre et ne revient jamais en arrière.
-    Dans un polygone convexe, il exsite des triangulations dont aucune corde n'est issue du sommet s0. Si l'algo choisi à l'étape 0 de tracer une corde depuis s0 (car à ce moment là si n>3, il peut forcément tracer une corde), toutes ces triangulations sans s0 deviennent impossible. Comme les décision sont prises par sommet localement sans pouvoir revenir en arrière, alors certaines triangulations ne peuvent pas être générées. La méthode n'est donc pas exhaustive.
+    Dans un polygone convexe, il existe des triangulations dont aucune corde n'est issue du sommet s0. Si l'algo choisi à l'étape 0 de tracer une corde depuis s0 (car à ce moment là si n>3, il peut forcément tracer une corde), toutes ces triangulations sans s0 deviennent impossible. Comme les décision sont prises par sommet localement sans pouvoir revenir en arrière, alors certaines triangulations ne peuvent pas être générées. La méthode n'est donc pas exhaustive.
 
 ## Question 3
 

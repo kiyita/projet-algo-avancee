@@ -115,7 +115,7 @@ def main():
 
     
     
-    polygone_12 = Polygone("polygone 12", 12, [
+    polygone_11 = Polygone("polygone 12", 11, [
         (61,11),
         (83, 13),
         (102, 23),
@@ -126,8 +126,8 @@ def main():
         (87,113),
         (65,116),
         (44,110),
-        (27,96),
-        (18,76)
+        (27,96)#,
+        #(18,76)
     ])
 
     polygone_14 = Polygone("polygone 14", 14, [
@@ -166,17 +166,20 @@ def main():
     ])
 
     
-    """
+    
     modele = Modele()
-    modele.afficher(polygone_aleatoire)
-    modele.afficher_cordes(polygone_aleatoire)
+    modele.afficher(polygone_11)
+    modele.afficher_cordes(polygone_11)
     modele.demarrer()
-    """
+    
+    
 
     debut :float = time()
-    # liste : list[list[tuple[str, str]]] = triangulations_naives(polygone_14)
-    liste : list[tuple[str, str]] = triangulations_dynamiques(polygone)
-    fin : float = time()
+        # liste : list[list[tuple[str, str]]] = triangulations_naives(polygone_14)
+        liste : list[tuple[str, str]] = triangulations_dynamiques(polygone)
+        fin : float = time()
+    
+    
     
     print("Temps mis pour trouver toutes les triangulations : ", fin-debut)
     print("Triangulation minimale : ", liste,"\n")
