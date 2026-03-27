@@ -52,7 +52,7 @@ def application_des_algos(pol: Polygone) -> None:
     print("Longueur de triangulation minimale trouvée : ", result_glouton[1])
     print("Triangulation minimale trouvée : ", result_glouton[0])
 
-    #pour garder la triangulatio ndans l'objet polygone pour l'affichage
+    #pour garder la triangulation dans l'objet polygone pour l'affichage
     pol.cordes = resultat_essais_succ_sans_elagage[0]
     
     
