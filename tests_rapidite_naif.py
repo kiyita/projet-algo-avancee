@@ -1,5 +1,5 @@
 import numpy as np
-#import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
 from time import time
 import pandas
 
@@ -103,7 +103,7 @@ polygone_15 = Polygone("polygone 15", 15, [
     (40,19)
 ])
 """
-n : int = 15 #nombre de sommets du polygone
+n : int = 10 #nombre de sommets du polygone
 
 tab_temps_avec_elagage_naif = np.array([])
 tab_temps_sans_elagage_naif = np.array([])
@@ -188,19 +188,21 @@ print("Fichier 'comparaison_trouver_triangulation_minimale.csv' créé avec succ
 
     
 
-"""
+
 plt.plot(tab_nb_sommets, tab_temps_avec_elagage_naif, label="Avec elagage", color='blue', linestyle='--', marker='o')
 plt.plot(tab_nb_sommets, tab_temps_sans_elagage_naif, label="Sans elagage", color='red', linestyle='-', marker='s')
+plt.plot(tab_nb_sommets, tab_temps_dynamique, label="Dynamique", color='green', linestyle='-.', marker='^')
+plt.plot(tab_nb_sommets, tab_temps_glouton, label="Glouton", color='orange', linestyle=':', marker='D')
 plt.xlabel("Nombre de sommets")
 plt.ylabel("Temps (s)")
-plt.title("Rapidite des algorithmes de triangulation")
+plt.title("Rapidite des algorithmes de triangulation minimale")
 plt.legend()
 plt.grid(True)
 plt.show()
 
 
 
-plt.plot(tab_nb_sommets, tab_temps_glouton, label="Avec elagage", color='blue', linestyle='--', marker='o')
+"""
 plt.xlabel("Nombre de sommets")
 plt.ylabel("Temps (s)")
 plt.title("Rapidite des algorithmes de triangulation minimale")
@@ -210,3 +212,5 @@ plt.show()
 
 
 """
+
+

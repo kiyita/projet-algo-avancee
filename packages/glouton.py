@@ -1,7 +1,7 @@
 
 import sys
 #sys.path.append('\\..\\packages\\')
-from classe import Polygone
+from .classe import Polygone
 #from model import Modele
 from math import sqrt
 #from time import sleep
