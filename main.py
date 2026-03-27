@@ -2,6 +2,7 @@ from packages.classe import Polygone
 from packages.model import Modele
 
 from packages.naif import triangulations_naives
+from packages.dynamique import triangulations_dynamiques
 
 from time import time
 import random
@@ -173,11 +174,12 @@ def main():
     """
 
     debut :float = time()
-    liste : list[list[tuple[str, str]]] = triangulations_naives(polygone_14)
+    # liste : list[list[tuple[str, str]]] = triangulations_naives(polygone_14)
+    liste : list[tuple[str, str]] = triangulations_dynamiques(polygone)
     fin : float = time()
     
-    print("Temps mis pour trouver toutes les triangulations naives : ", fin-debut)
-    print("Nombres de triangulations trouvées : ", len(liste),"\n")
+    print("Temps mis pour trouver toutes les triangulations : ", fin-debut)
+    print("Triangulation minimale : ", liste,"\n")
     """
     for sous_liste in liste:
         print(sous_liste,"\n")
