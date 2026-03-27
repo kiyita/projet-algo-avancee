@@ -121,14 +121,16 @@ def triangulations_naives_sans_elagage(polygone: Polygone) -> tuple[list[list[tu
 
 
 
-def minimale_naive_avec_elagage(pol : Polygone) -> float:
-	# renvoie la longueur de la triangulation minimale du polygone pol avec l'algorithme par essais successifs avec elagage
-	# peut etre modifie pour renvoyer toutes les triangulations du polygone
-	_,longueurs = triangulations_naives_avec_elagage(pol)
-	return min(longueurs)
+def minimale_naive_avec_elagage(pol : Polygone) -> tuple[list[tuple[str, str]], float]:
+	# renvoie la longueur de la triangulation minimale du polygone pol avec l'algorithme par essais successifs avec elagage et la triangulation minimale
+	triangulations,longueurs = triangulations_naives_avec_elagage(pol)
+	long_triang_mini = min(longueurs)
+	triang_mini = triangulations[longueurs.index(long_triang_mini)]
+	return triang_mini, long_triang_mini
 
-def minimale_naive_sans_elagage(pol : Polygone)-> float:
-	# renvoie la longueur de la triangulation minimale du polygone pol avec l'algorithme par essais successifs sans elagage 
-	# peut etre modifie pour renvoyer toutes les triangulations du polygone
-	_,longueurs = triangulations_naives_sans_elagage(pol)
-	return min(longueurs)
+def minimale_naive_sans_elagage(pol : Polygone)-> tuple[list[tuple[str, str]], float]:
+	# renvoie la longueur de la triangulation minimale du polygone pol avec l'algorithme par essais successifs sans elagage et la triangulation minimale
+	triangulations,longueurs = triangulations_naives_sans_elagage(pol)
+	long_triang_mini = min(longueurs)
+	triang_mini = triangulations[longueurs.index(long_triang_mini)]
+	return triang_mini, long_triang_mini

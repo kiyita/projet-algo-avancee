@@ -14,19 +14,21 @@ def application_des_algos(pol: Polygone) -> None:
     
     ######## Triangulation naive ########
     debut :float = time()
-    resultat_essais_succ_avec_elagage : float = minimale_naive_avec_elagage(pol)
+    resultat_essais_succ_avec_elagage : tuple[list[tuple[str, str]], float] = minimale_naive_avec_elagage(pol)
     fin : float = time()
 
     debut2 :float = time()
-    resultat_essais_succ_sans_elagage : float = minimale_naive_sans_elagage(pol)
+    resultat_essais_succ_sans_elagage : tuple[list[tuple[str, str]], float] = minimale_naive_sans_elagage(pol)
     fin2 : float = time()
 
     print("\n\n------------------- Pour la triangulation minimale - technique pas essais successifs -------------------\n\n")
     print(f"Temps mis pour avec elagage : ", fin-debut)
     print(f"Temps mis pour sans elagage : ", fin2-debut2)
-    print("Longueur de triangulation minimale trouvée : ", resultat_essais_succ_sans_elagage)
-    #si besoin, on peut aussi afficher toutes les triangulations trouvées en modifiant le retour des fonctions minimales_naive dans le fichier essais_successifs.py
-
+    assert(resultat_essais_succ_avec_elagage[0] == resultat_essais_succ_sans_elagage[0]) 
+    print("Longueur de triangulation minimale trouvée : ", resultat_essais_succ_sans_elagage[1])
+    print("Triangulation minimale trouvée : ", resultat_essais_succ_sans_elagage[0])
+  
+    
 
 
     ######## Triangulation minimale dynamique ########
@@ -49,6 +51,9 @@ def application_des_algos(pol: Polygone) -> None:
     print(f"Temps mis pour technique gloutonne : ", fin-debut)
     print("Longueur de triangulation minimale trouvée : ", result_glouton[1])
     print("Triangulation minimale trouvée : ", result_glouton[0])
+
+    #pour garder la triangulatio ndans l'objet polygone pour l'affichage
+    pol.cordes = resultat_essais_succ_sans_elagage[0]
     
     
 
@@ -62,12 +67,14 @@ def main():
     polygone_a_tester : Polygone = polygone_11 #modifier cette valeur pour tester sur un autre polygone (ex: polygone_5)
   
     # Essais sur le polygone à tester
+    
+    application_des_algos(polygone_a_tester)
+    
+    #pour afficher le polygone ainsi que sa triangulation minimale trouvée parla methode des essais successifs
     modele = Modele()
     modele.afficher(polygone_a_tester)
     modele.afficher_cordes(polygone_a_tester)
     modele.demarrer()
-
-    application_des_algos(polygone_a_tester)
 
 
     """

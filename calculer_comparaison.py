@@ -34,19 +34,17 @@ def calculer_comparaison():
     tab_nb_sommets=np.array([i for i in range(3,n)])
 
     for i in range(3,n):
-        print("\n\n\n")
-        print(f"Polygone a {i} sommets")
-        print(liste_sommets[:i],"\n\n")
+        
         polygone :Polygone = Polygone(f"polygone {i}", i, liste_sommets[:i])
 
 
         ######## Triangulation naive ########
         debut :float = time()
-        mini_naive_avec_elagage : float = minimale_naive_avec_elagage(polygone)
+        mini_naive_avec_elagage : tuple[list[tuple[str, str]], float] = minimale_naive_avec_elagage(polygone)
         fin : float = time()
 
         debut2 :float = time()
-        mini_naive_sans_elagage : float = minimale_naive_sans_elagage(polygone)
+        mini_naive_sans_elagage : tuple[list[tuple[str, str]], float] = minimale_naive_sans_elagage(polygone)
         fin2 : float = time()
 
         tab_temps_avec_elagage_naif = np.append(tab_temps_avec_elagage_naif, fin-debut)
@@ -82,7 +80,7 @@ def calculer_comparaison():
 
     df.index = tab_nb_sommets
     df.index.name = 'Nombre de sommets'
-    df.to_csv("comparaison_trouver_triangulation_minimale_test.csv")
+    df.to_csv("comparaison_trouver_triangulation_minimale.csv")
 
     print("Fichier 'comparaison_trouver_triangulation_minimale.csv' créé avec succès.")
 
