@@ -20,6 +20,7 @@ def lire_fichier_csv_et_tracer_graphique():
 
 
     try:
+        #pour tracer les graphiques sur des polygones jusqu'à 25 sommets, modifier 'comparaison_trouver_triangulation_minimale' par 'comparaison_trouver_triangulation_minimale2'
         with open("comparaison_trouver_triangulation_minimale.csv", mode='r', encoding="utf-8", newline='') as fichier:
             lecteur = csv.reader(fichier, delimiter=",")
             for ligne in lecteur:

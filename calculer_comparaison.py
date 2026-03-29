@@ -18,7 +18,7 @@ def calculer_comparaison():
     """
 
     liste_sommets = []
-
+    #modifier "polygones.txt" par "polygones2.txt" pour tester sur les polygones de 3 à 25 sommets
     with open("polygones.txt", "r", encoding="utf-8") as file:
         for line in file:
             x, y = line.split(',')
